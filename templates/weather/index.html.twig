@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Weather forecast for {{ city }}{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="/styles/weather.css">
+{% endblock %}
+
+{% block body %}
+<main class="forecast-page">
+    <header class="forecast-header">
+        <p class="forecast-label">Weather forecast</p>
+        <h1 class="forecast-title">{{ city }}</h1>
+        <p class="forecast-period">{{ weathers|length }} day forecast</p>
+    </header>
+
+    <section class="forecast-list" aria-label="Daily forecast">
+    {% for weather in weathers %}
+        <article class="weather-item">
+            <time class="weather-date" datetime="{{ weather.dateTime|date('Y-m-d') }}">
+                {{ weather.dateTime|date('D, M j') }}
+            </time>
+
+            <div class="weather-values">
+                <div class="weather-value weather-value-max">
+                    <span>max temperature:</span>
+                    <strong>{{ weather.maxTemp }} °C</strong>
+                </div>
+                <div class="weather-value weather-value-min">
+                    <span>min temperature:</span>
+                    <strong>{{ weather.minTemp }} °C</strong>
+                </div>
+
+                {% if weather.maxWindSpeed is not null %}
+                    <div class="weather-value">
+                        <span>wind speed:</span>
+                        <strong>{{ weather.maxWindSpeed }} km/h</strong>
+                    </div>
+                    <div class="weather-value">
+                        <span>wind gust:</span>
+                        <strong>{{ weather.maxWindGust }} km/h</strong>
+                    </div>
+                    <div class="weather-value">
+                        <span>wind direction:</span>
+                        <strong>{{ weather.windDirection }}°</strong>
+                    </div>
+                {% endif %}
+            </div>
+        </article>
+    {% endfor %}
+    </section>
+</main>
+{% endblock %}
